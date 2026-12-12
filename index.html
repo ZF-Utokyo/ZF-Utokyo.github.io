@@ -18,6 +18,14 @@
         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2.03c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18A10.9 10.9 0 0 1 12 6.14c.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path>
       </symbol>
     </svg>
+    <div class="page-companions" id="page-companions" aria-hidden="true">
+      <div class="page-companion companion-hachiware">
+        <img src="assets/friends/hachiware.webp" width="380" height="400" alt="">
+      </div>
+      <div class="page-companion companion-momonga">
+        <img src="assets/friends/momonga.webp" width="380" height="400" alt="">
+      </div>
+    </div>
     <div class="site-shell">
       <aside class="profile-panel" aria-label="Profile">
         <a class="avatar-link" href="#about" aria-label="Fan Zhang home">
@@ -30,13 +38,13 @@
         <p class="email">zhangfan.tokyo[AT]gmail.com</p>
 
         <div class="profile-links" aria-label="External links">
-          <a class="icon-link" href="https://scholar.google.co.jp/citations?user=s78gW7kAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" aria-label="Google Scholar" title="Google Scholar">
-            <svg aria-hidden="true" focusable="false"><use href="#icon-google-scholar"></use></svg>
-            <span class="sr-only">Google Scholar</span>
+          <a class="profile-badge badge-scholar" href="https://scholar.google.co.jp/citations?user=s78gW7kAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" aria-label="Citations 278 on Google Scholar" title="Google Scholar citations checked Dec. 12, 2026">
+            <span class="badge-label"><svg aria-hidden="true" focusable="false"><use href="#icon-google-scholar"></use></svg> citations</span>
+            <span class="badge-value">278</span>
           </a>
-          <a class="icon-link" href="https://github.com/ZF-Utokyo" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-            <svg aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>
-            <span class="sr-only">GitHub</span>
+          <a class="profile-badge badge-github" href="https://github.com/ZF-Utokyo?tab=repositories" target="_blank" rel="noreferrer" aria-label="Stars 14 on GitHub" title="Stars across public GitHub repositories checked Dec. 12, 2026">
+            <span class="badge-label"><svg aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> stars</span>
+            <span class="badge-value">14</span>
           </a>
         </div>
 
@@ -46,6 +54,7 @@
           <a href="#research">Research</a>
           <a href="#publications">Publications</a>
         </nav>
+        <button class="motion-toggle" type="button" aria-controls="page-companions" hidden>Pause characters</button>
       </aside>
 
       <main class="content">
@@ -96,17 +105,44 @@
         </section>
 
         <section id="news" class="section">
-          <h2>News</h2>
+          <div class="section-heading">
+            <h2>News</h2>
+          </div>
           <ul class="news-list">
             <li>
-              <time datetime="2026-06">Jun. 2026</time>
-              <span>Served as a reviewer for AAAI 2027.</span>
+              <time datetime="2026-12">Dec. 2026</time>
+              <span>Serving as a referee for APS’s <em>Physical Review</em> journals.</span>
             </li>
             <li>
-              <time datetime="2026-05">May. 2026</time>
-              <span>ICML 2026 Gold Reviewer.</span>
+              <time datetime="2026-12">Dec. 2026</time>
+              <span>One paper accepted to <strong>AAAI 2027</strong>.</span>
+            </li>
+            <li>
+              <time datetime="2026-09">Sept. 2026</time>
+              <span>One paper accepted to <strong>NeurIPS 2026</strong>.</span>
+            </li>
+            <li>
+              <time datetime="2026-09">Sept. 2026</time>
+              <span><a href="#sqlstructeval">SQLStructEval</a> accepted to <strong>AACL-IJCNLP 2026 Findings</strong>.</span>
+            </li>
+            <li>
+              <time datetime="2026-08">Aug. 2026</time>
+              <span>Three papers accepted to <strong>EMNLP 2026</strong>.</span>
             </li>
           </ul>
+          <details class="news-archive">
+            <summary><span class="news-all-label">All news</span><span class="news-less-label">Show less</span></summary>
+            <ul class="news-list">
+              <li>
+                <time datetime="2026-06">Jun. 2026</time>
+                <span>Served as a reviewer for AAAI 2027.</span>
+              </li>
+              <li>
+                <time datetime="2026-05">May 2026</time>
+                <span>ICML 2026 Gold Reviewer.</span>
+              </li>
+            </ul>
+          </details>
         </section>
 
         <section id="research" class="section">
@@ -148,6 +184,42 @@
                   <a href="https://github.com/ZF-Utokyo/FinReporting" target="_blank" rel="noreferrer">Code</a>
                   <a href="https://huggingface.co/spaces/BoomQ/FinReporting-Demo" target="_blank" rel="noreferrer">Demo</a>
                   <a href="https://www.youtube.com/watch?v=f65jdEL31Kk" target="_blank" rel="noreferrer">Video</a>
+                  <a href="https://aclanthology.org/2026.acl-demo.71.bib" target="_blank" rel="noreferrer">BibTeX</a>
+                </div>
+              </div>
+            </li>
+            <li class="publication-item" id="fincards">
+              <div class="pub-thumb pub-thumb-image pub-thumb-diagram">
+                <img src="assets/fincards-overview.webp" alt="Overview of the FinCARDS financial evidence reranking pipeline" width="543" height="253" loading="lazy" decoding="async">
+                <abbr class="pub-badge">ACL 2026 Findings</abbr>
+              </div>
+              <div class="pub-body">
+                <p class="pub-title">
+                  <a href="https://aclanthology.org/2026.findings-acl.1244/" target="_blank" rel="noreferrer">FinCARDS: Card-Based Analyst Reranking for Financial Document Question Answering</a>
+                </p>
+                <p class="pub-authors">Yixi Zhou, <strong>Fan Zhang</strong>, Yu Chen, Haipeng Zhang, Preslav Nakov, and Zhuohan Xie</p>
+                <div class="pub-links">
+                  <a href="https://aclanthology.org/2026.findings-acl.1244/" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://github.com/XanderZhou2022/FINCARDS" target="_blank" rel="noreferrer">Code</a>
+                  <a href="https://aclanthology.org/2026.findings-acl.1244.bib" target="_blank" rel="noreferrer">BibTeX</a>
+                </div>
+              </div>
+            </li>
+            <li class="publication-item" id="sqlstructeval">
+              <div class="pub-thumb pub-thumb-image pub-thumb-diagram">
+                <img src="assets/sqlstructeval-overview.webp" alt="Overview of the SQLStructEval structural evaluation framework" width="543" height="284" loading="lazy" decoding="async">
+                <abbr class="pub-badge">AACL 2026 Findings</abbr>
+              </div>
+              <div class="pub-body">
+                <p class="pub-title">
+                  <a href="https://arxiv.org/abs/2604.06736" target="_blank" rel="noreferrer">SQLStructEval: Structural Evaluation of LLM Text-to-SQL Generation</a>
+                </p>
+                <p class="pub-authors">Yixi Zhou, <strong>Fan Zhang</strong>, Zhiqiao Guo, Yu Chen, Haipeng Zhang, Preslav Nakov, and Zhuohan Xie</p>
+                <div class="pub-links">
+                  <a href="https://aclanthology.org/2026.findings-aacl.122/" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/abs/2604.06736" target="_blank" rel="noreferrer">arXiv</a>
+                  <a href="https://github.com/XanderZhou2022/AACL2026-SQLSTRUCTEVAL" target="_blank" rel="noreferrer">Code</a>
+                  <a href="https://aclanthology.org/2026.findings-aacl.122.bib" target="_blank" rel="noreferrer">BibTeX</a>
                 </div>
               </div>
             </li>
