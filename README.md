@@ -5,7 +5,7 @@ This is a lightweight GitHub Pages-ready personal homepage.
 ## Files
 
 - `index.html`: main homepage content.
-- `favicon.ico`: Hachiware tab icon.
+- `assets/hachiware-favicon.png`, `assets/hachiware-touch-icon.png`, and `favicon.ico`: browser tab and touch icons.
 - `assets/styles.css`: visual styling and responsive layout.
 - `assets/main.js`: section navigation, pointer effects, character motion, and footer year.
 - `assets/smile.png`: profile image used on the homepage.
