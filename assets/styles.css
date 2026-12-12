@@ -264,21 +264,6 @@ h3 {
   color: var(--blue);
 }
 
-.motion-toggle {
-  margin-top: 16px;
-  border: 0;
-  padding: 4px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-}
-
-.motion-toggle:hover {
-  text-decoration: underline;
-}
-
 .content {
   min-width: 0;
   padding: 58px 0 42px;
@@ -641,10 +626,6 @@ h3 {
 .companion-momonga img {
   animation-duration: 13s;
   animation-delay: -4s;
-}
-
-.page-companions.is-paused img {
-  animation-play-state: paused;
 }
 
 @keyframes companion-float {

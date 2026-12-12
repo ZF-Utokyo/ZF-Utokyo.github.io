@@ -22,14 +22,13 @@ if (year) {
 }
 
 const companions = document.querySelector(".page-companions");
-const motionToggle = document.querySelector(".motion-toggle");
 const companionMotion = matchMedia("(min-width: 1080px) and (prefers-reduced-motion: no-preference)");
 let scrollFrame = 0;
 
 function updateScroll() {
   scrollFrame = 0;
   setActiveLink();
-  if (companionMotion.matches && !companions.classList.contains("is-paused")) {
+  if (companionMotion.matches) {
     const travel = Math.min(window.scrollY * 0.09, window.innerHeight * 0.22);
     companions.style.setProperty("--companion-travel", `${travel}px`);
   }
@@ -41,19 +40,8 @@ function scheduleScrollUpdate() {
   }
 }
 
-function syncCompanionControl() {
-  motionToggle.hidden = !companionMotion.matches;
-  scheduleScrollUpdate();
-}
-
-motionToggle.addEventListener("click", () => {
-  const paused = companions.classList.toggle("is-paused");
-  motionToggle.textContent = paused ? "Resume characters" : "Pause characters";
-  scheduleScrollUpdate();
-});
-
-syncCompanionControl();
-companionMotion.addEventListener("change", syncCompanionControl);
+updateScroll();
+companionMotion.addEventListener("change", scheduleScrollUpdate);
 window.addEventListener("resize", scheduleScrollUpdate);
 window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
 
