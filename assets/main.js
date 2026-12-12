@@ -5,10 +5,17 @@ const sections = navLinks
 
 function setActiveLink() {
   const offset = 80;
-  const current = sections.reduce((active, section) => {
+  const reached = sections.reduce((active, section) => {
     const top = section.getBoundingClientRect().top;
     return top - offset <= 0 ? section : active;
   }, sections[0]);
+  const atPageEnd = window.scrollY > 0 &&
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const requested = atPageEnd && sections.find((section) => {
+    const top = section.getBoundingClientRect().top;
+    return window.location.hash === `#${section.id}` && top >= 0 && top < window.innerHeight;
+  });
+  const current = requested || reached;
 
   navLinks.forEach((link) => {
     const isActive = current && link.getAttribute("href") === `#${current.id}`;
@@ -44,6 +51,7 @@ updateScroll();
 companionMotion.addEventListener("change", scheduleScrollUpdate);
 window.addEventListener("resize", scheduleScrollUpdate);
 window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("hashchange", scheduleScrollUpdate);
 
 const pointerMotion = matchMedia("(any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
 const halo = document.createElement("div");

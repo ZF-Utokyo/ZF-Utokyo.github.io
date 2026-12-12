@@ -567,6 +567,57 @@ h3 {
   gap: 8px;
 }
 
+.service-list {
+  margin: 0;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 20px;
+  padding-block: 9px;
+}
+
+.service-row + .service-row {
+  border-top: 1px solid var(--line);
+}
+
+.service-row dt {
+  font-weight: 650;
+}
+
+.service-venues,
+.service-venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.service-venues {
+  gap: 6px 20px;
+  margin: 0;
+}
+
+.service-venue {
+  gap: 2px 7px;
+}
+
+.service-venue time {
+  margin-left: 2px;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--blue-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-recognition {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .footer {
   display: flex;
   justify-content: space-between;
@@ -779,6 +830,11 @@ h3 {
   .news-list li,
   .publication-item {
     grid-template-columns: 1fr;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   .news-list li {
