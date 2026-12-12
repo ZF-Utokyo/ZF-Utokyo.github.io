@@ -316,6 +316,35 @@ h3 {
   color: var(--muted);
 }
 
+#news {
+  position: relative;
+}
+
+.news-archive summary {
+  position: absolute;
+  inset: 4px 0 auto auto;
+  color: var(--link);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 24px;
+  list-style: none;
+}
+
+.news-archive summary::-webkit-details-marker {
+  display: none;
+}
+
+.news-archive summary:hover,
+.news-archive summary:focus-visible {
+  color: var(--link-hover);
+}
+
+.news-archive[open] .news-expand,
+.news-archive:not([open]) .news-collapse {
+  display: none;
+}
+
 .news-list,
 .interest-list {
   padding: 0;
