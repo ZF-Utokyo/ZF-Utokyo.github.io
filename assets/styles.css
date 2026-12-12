@@ -40,12 +40,27 @@ html {
 
 body {
   margin: 0;
+  isolation: isolate;
   background:
     linear-gradient(90deg, #f5f8fb 0, #f5f8fb 34%, #ffffff 34%, #ffffff 100%);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.65;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  /* Let the photo grow into the space to the left of the centered layout. */
+  width: min(470px, calc(140px + 0.8 * max(0px, 100vw - 1030px)));
+  aspect-ratio: 470 / 325;
+  background: url("sidebar-fireworks.webp") right bottom / 125% auto no-repeat;
+  mask-image: radial-gradient(ellipse 98% 104% at 3% 2%, #000 30%, rgb(0 0 0 / 0.76) 49%, rgb(0 0 0 / 0.28) 68%, transparent 94%);
+  opacity: 0.68;
+  pointer-events: none;
 }
 
 a {
@@ -297,34 +312,8 @@ h3 {
   font-weight: 700;
 }
 
-.lazy-note {
+.personal-note {
   color: var(--muted);
-}
-
-.inline-icon-link {
-  display: inline-flex;
-  width: 24px;
-  height: 24px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  margin: 0 2px;
-  color: var(--blue);
-  vertical-align: -6px;
-}
-
-.inline-icon-link:hover,
-.inline-icon-link:focus-visible {
-  border-color: var(--link-hover);
-  color: var(--link-hover);
-}
-
-.inline-icon-link svg {
-  display: block;
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
 }
 
 .news-list,
@@ -738,6 +727,12 @@ h3 {
 @media (max-width: 920px) {
   body {
     background: var(--bg);
+  }
+
+  body::before {
+    width: min(66vw, 340px);
+    height: min(44vw, 230px);
+    opacity: 0.34;
   }
 
   .site-shell {
