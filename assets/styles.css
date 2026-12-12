@@ -560,20 +560,12 @@ h3 {
   font-weight: 650;
 }
 
-.service-venues,
-.service-venue {
+.service-venues {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-}
-
-.service-venues {
   gap: 6px 20px;
   margin: 0;
-}
-
-.service-venue {
-  gap: 2px 7px;
 }
 
 .service-venue time {
@@ -586,7 +578,7 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-.service-recognition {
+.service-note {
   color: var(--muted);
   font-size: 13px;
 }
