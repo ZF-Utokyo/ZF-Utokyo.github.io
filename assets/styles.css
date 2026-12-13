@@ -284,6 +284,32 @@ h3 {
   padding: 58px 0 42px;
 }
 
+body.blog-page {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.blog-shell {
+  width: min(100% - 32px, 680px);
+  margin-inline: auto;
+  padding-block: clamp(40px, 8vw, 96px);
+}
+
+.blog-home {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.blog-shell h1 {
+  margin-bottom: 16px;
+}
+
+.blog-empty {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--muted);
+}
+
 .section {
   scroll-margin-top: 26px;
   padding: 0 0 32px;

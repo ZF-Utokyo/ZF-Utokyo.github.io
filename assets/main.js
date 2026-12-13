@@ -1,4 +1,4 @@
-const navLinks = Array.from(document.querySelectorAll(".section-nav a"));
+const navLinks = Array.from(document.querySelectorAll('.section-nav a[href^="#"]'));
 const sections = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
