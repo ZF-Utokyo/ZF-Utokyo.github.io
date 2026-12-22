@@ -4,6 +4,7 @@ from datetime import datetime
 from html import unescape
 from pathlib import Path
 import re
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -79,4 +80,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (HTTPError, URLError, TimeoutError, ValueError) as error:
+        print(f"::error::Google Scholar citation sync failed: {error}")
+        raise SystemExit(1) from error
