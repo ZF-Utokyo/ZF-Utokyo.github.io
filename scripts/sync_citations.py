@@ -83,5 +83,4 @@ if __name__ == "__main__":
     try:
         main()
     except (HTTPError, URLError, TimeoutError, ValueError) as error:
-        print(f"::error::Google Scholar citation sync failed: {error}")
-        raise SystemExit(1) from error
+        raise SystemExit(f"Google Scholar citation sync failed: {error}") from error
